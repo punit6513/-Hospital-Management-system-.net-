@@ -1,0 +1,145 @@
+@{
+    ViewData["Title"] = "Hospital Management System";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .hero-section {
+            padding: 80px 0;
+            text-align: center;
+        }
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+        }
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 40px;
+        }
+        .card-custom {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .card-custom:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .card-link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .card-link:hover {
+            color: #764ba2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero-section">
+            <h1 class="hero-title">
+                <i class="fas fa-hospital-alt"></i> Hospital Management System
+            </h1>
+            <p class="hero-subtitle">Efficient Healthcare Management at Your Fingertips</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card-custom text-center">
+                    <div class="card-icon" style="color: #667eea;">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3 class="card-title">Appointments</h3>
+                    <p class="text-muted">Manage patient appointments with doctors</p>
+                    <a asp-controller="Appointment" asp-action="List" class="card-link">
+                        View Appointments <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card-custom text-center">
+                    <div class="card-icon" style="color: #764ba2;">
+                        <i class="fas fa-prescription"></i>
+                    </div>
+                    <h3 class="card-title">Prescriptions</h3>
+                    <p class="text-muted">View and manage patient prescriptions</p>
+                    <a asp-controller="Prescription" asp-action="List" class="card-link">
+                        View Prescriptions <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card-custom text-center">
+                    <div class="card-icon" style="color: #f97316;">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                    </div>
+                    <h3 class="card-title">Billing</h3>
+                    <p class="text-muted">Track and manage billing information</p>
+                    <a asp-controller="Billing" asp-action="List" class="card-link">
+                        View Billing <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card-custom text-center">
+                    <div class="card-icon" style="color: #10b981;">
+                        <i class="fas fa-procedures"></i>
+                    </div>
+                    <h3 class="card-title">Wards</h3>
+                    <p class="text-muted">Manage ward information and bed availability</p>
+                    <a asp-controller="Ward" asp-action="List" class="card-link">
+                        View Wards <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card-custom text-center">
+                    <div class="card-icon" style="color: #ec4899;">
+                        <i class="fas fa-user-nurse"></i>
+                    </div>
+                    <h3 class="card-title">Nurses</h3>
+                    <p class="text-muted">Manage nurse assignments and shifts</p>
+                    <a asp-controller="Nurse" asp-action="List" class="card-link">
+                        View Nurses <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

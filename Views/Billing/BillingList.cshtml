@@ -1,0 +1,141 @@
+@model IEnumerable<HospitalManagementSystem.Controllers.Billing>
+
+@{
+    ViewData["Title"] = "Billing";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 30px 0;
+        }
+        .page-header {
+            background: white;
+            border-radius: 15px;
+            padding: 25px 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+        .page-title {
+            color: #f97316;
+            font-weight: 700;
+            margin: 0;
+        }
+        .table-container {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .table thead th {
+            background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+            color: white;
+            border: none;
+            padding: 15px;
+            font-weight: 600;
+        }
+        .table tbody tr {
+            transition: all 0.3s;
+        }
+        .table tbody tr:hover {
+            background: #fff7ed;
+            transform: scale(1.01);
+        }
+        .table tbody td {
+            padding: 15px;
+            vertical-align: middle;
+            border-color: #fed7aa;
+        }
+        .badge-bill {
+            background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+        .badge-patient {
+            background: #f97316;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+        .amount-cell {
+            font-weight: 600;
+            color: #059669;
+        }
+        .total-cell {
+            font-weight: 700;
+            color: #dc2626;
+            font-size: 1.1rem;
+        }
+        .back-btn {
+            background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(249, 115, 22, 0.4);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="page-header d-flex justify-content-between align-items-center">
+            <div>
+                <h1 class="page-title">
+                    <i class="fas fa-file-invoice-dollar"></i> Billing List
+                </h1>
+                <p class="text-muted mb-0">View all billing information</p>
+            </div>
+            <a asp-controller="Home" asp-action="Index" class="back-btn">
+                <i class="fas fa-home"></i> Home
+            </a>
+        </div>
+
+        <div class="table-container">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th><i class="fas fa-hashtag"></i> Bill ID</th>
+                        <th><i class="fas fa-user"></i> Patient Name</th>
+                        <th><i class="fas fa-user-md"></i> Consultation Charges</th>
+                        <th><i class="fas fa-pills"></i> Medicine Charges</th>
+                        <th><i class="fas fa-dollar-sign"></i> Total Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var billing in Model)
+                    {
+                        <tr>
+                            <td><span class="badge-bill">@billing.BillId</span></td>
+                            <td><strong>@billing.PatientName</strong></td>
+                            <td class="amount-cell">$@billing.ConsultationCharges</td>
+                            <td class="amount-cell">$@billing.MedicineCharges</td>
+                            <td class="total-cell">$@billing.TotalAmount</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
